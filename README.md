@@ -1,71 +1,51 @@
-# COMMUTE IQ (Axiom) — Flutter + Pure Dart
+# COMMUTE IQ
 
-Campus ride-pooling prototype with a **Flutter Material 3 frontend** and a **pure-Dart HTTP backend** (zero Docker/PostgreSQL needed to run locally or host).
+**Smarter Matches. Better Commutes.**
 
-## Folder Structure
+COMMUTE IQ is a campus ride-pooling application built with **Flutter (Material 3)** and a **pure-Dart REST backend**. It replaces manual WhatsApp ride searches with deterministic route, time-window, and recurring-day matching for students and campus commuters.
 
-```text
-d:\projects\axiom 2\
-├── frontend\           # Flutter Material 3 frontend (Web, Android, iOS, Desktop)
-│   ├── lib\
-│   │   ├── api\api_client.dart           # HTTP client talking to /api/*
-│   │   ├── models\api_models.dart        # Shared Dart JSON models
-│   │   ├── state\commute_controller.dart # App state & actions
-│   │   ├── screens\                      # Home, Find, Match Results, Offer, My Rides, Planner, Rewards, Saved, Profile
-│   │   ├── widgets\                      # MatchCard, RouteTimeline, StatusBadge, StreakSummaryCard
-│   │   └── theme\commute_theme.dart      # Material 3 design tokens (Sora + DM Sans)
-│   └── build\web\                        # Built web app served directly by the Dart backend
-│
-├── backend\            # Pure-Dart REST API server (dart:io — zero external DB required)
-│   ├── bin\server.dart                   # HTTP server on PORT (default 8080) serving /api/* + Flutter web
-│   ├── lib\                              # CommuteTime, models, RideMatchingEngine, JSON-backed CommuteStore
-│   └── data\commute_iq_db.json           # Auto-created persisted JSON database
-│
-├── serverpod_archive\  # Original GitHub repo files (Serverpod + Flutter + docs) moved here intact
-├── START_LOCAL.bat     # Double-click to run on http://localhost:8080
-└── README.md
-```
+---
 
-## Run Locally (Windows)
+## Product Preview
 
-### Option 1 — One Click
-Double-click `START_LOCAL.bat`. It starts the Dart backend and opens `http://localhost:8080`.
+### Home & Active Campus Rides
+![Home Screen](screenshots/home.png)
 
-### Option 2 — Terminal
-```powershell
-# 1. Start the Dart backend (serves API + built Flutter web app)
-cd "d:\projects\axiom 2\backend"
+### Find a Ride & Quick Demo Scenarios
+![Find a Ride](screenshots/find-ride.png)
+
+### Commute Streak & Rewards
+![Commute Streak and Rewards](screenshots/rewards.png)
+
+---
+
+## Key Features
+- **Deterministic Route & Time Matching** — Matches riders and drivers by ordered stops, pickup time window, vehicle type (`Car` / `Bike`), recurring travel days, and per-day seat availability.
+- **Make My Match** — When no exact ride is available, explores ±15 minute time alternatives and nearby sample stops with transparent adjustment notes.
+- **Offer & Manage Rides** — Drivers can post multi-stop routes, manage incoming requests, and update seat counts per day.
+- **Weekly Commute Planner** — Live Monday–Sunday commute status computed from persisted requests and matching rides.
+- **Streaks & Rewards** — Dual-confirmation ride completion tracking with consecutive-day streaks and demo badges.
+- **Area-Level Demand** — Privacy-safe aggregate rider demand summaries without exposing exact addresses.
+
+---
+
+## Run Locally
+
+### Windows (One Click)
+Double-click `START_LOCAL.bat` to build/start the Dart server and open `http://localhost:8080`.
+
+### Terminal
+```bash
+# Build Flutter web frontend
+cd frontend
+flutter build web --base-href /
+
+# Start Dart backend (serves both /api/* and the Flutter web app)
+cd ../backend
 dart run bin/server.dart
 ```
-Open **http://localhost:8080** in your browser.
 
-To develop the Flutter frontend with hot reload:
-```powershell
-cd "d:\projects\axiom 2\frontend"
-flutter run -d chrome
-```
+---
 
-To rebuild the production Flutter web bundle after editing `frontend/lib/`:
-```powershell
-cd "d:\projects\axiom 2\frontend"
-flutter build web --base-href /
-```
-
-## API Endpoints
-
-- `GET  /api/health`
-- `POST /api/seed` / `POST /api/reset`
-- `GET  /api/campuses` / `/api/profiles` / `/api/campus-stops?campusId=1` / `/api/nearby-pairs?campusId=1`
-- `GET  /api/rides/campus?campusId=1` / `/api/rides/driver?driverProfileId=1`
-- `POST /api/rides/offer` / `/api/rides/find` / `/api/rides/make-my-match`
-- `GET  /api/requests/rider?riderProfileId=2` / `/api/requests/driver?driverProfileId=1`
-- `POST /api/requests/create` / `/api/requests/respond` / `/api/requests/complete`
-- `POST /api/planner`
-- `GET  /api/saved-requests?riderProfileId=2` / `POST /api/saved-requests`
-- `GET  /api/area-demand?campusId=1`
-- `GET  /api/rewards?profileId=2`
-
-## Hosting Later
-The Dart backend reads `PORT` from the environment and automatically serves `../frontend/build/web` from the same origin, so you can deploy it directly on **Render**, **Railway**, **Fly.io**, or any VPS with Dart installed:
-- Build command: `cd frontend && flutter build web --base-href /`
-- Start command: `cd backend && dart run bin/server.dart`
+## Deploy
+Includes a production `Dockerfile` and `render.yaml` Blueprint for one-click deployment on **Render**, **Railway**, or any Docker host.
