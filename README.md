@@ -2,6 +2,8 @@
 
 **Smarter Matches. Better Commutes.**
 
+**Live App:** https://carpool-application-s5lv.onrender.com
+
 COMMUTE IQ is a campus ride-pooling application built with **Flutter (Material 3)** and a **pure-Dart REST backend**. It replaces manual WhatsApp ride searches with deterministic route, time-window, and recurring-day matching for students and campus commuters.
 
 ---
@@ -26,26 +28,3 @@ COMMUTE IQ is a campus ride-pooling application built with **Flutter (Material 3
 - **Weekly Commute Planner** — Live Monday–Sunday commute status computed from persisted requests and matching rides.
 - **Streaks & Rewards** — Dual-confirmation ride completion tracking with consecutive-day streaks and demo badges.
 - **Area-Level Demand** — Privacy-safe aggregate rider demand summaries without exposing exact addresses.
-
----
-
-## Run Locally
-
-### Windows (One Click)
-Double-click `START_LOCAL.bat` to build/start the Dart server and open `http://localhost:8080`.
-
-### Terminal
-```bash
-# Build Flutter web frontend
-cd frontend
-flutter build web --base-href /
-
-# Start Dart backend (serves both /api/* and the Flutter web app)
-cd ../backend
-dart run bin/server.dart
-```
-
----
-
-## Deploy
-Includes a production `Dockerfile` and `render.yaml` Blueprint for one-click deployment on **Render**, **Railway**, or any Docker host.
