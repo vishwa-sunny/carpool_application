@@ -1,0 +1,7 @@
+serverpod_archive/
+.git/
+frontend/build/
+frontend/.dart_tool/
+backend/.dart_tool/
+backend/data/
+*.log

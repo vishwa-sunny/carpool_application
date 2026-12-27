@@ -1,0 +1,7 @@
+name: commute_iq_backend
+description: Pure-Dart HTTP backend for Commute IQ (Axiom) with JSON persistence and Flutter web hosting.
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'

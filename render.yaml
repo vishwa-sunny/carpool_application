@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: commute-iq-axiom
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: WEB_DIR
+        value: /app/frontend/build/web
+      - key: DB_FILE
+        value: /app/backend/data/commute_iq_db.json
